@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-md p-4 sm:p-6">
+    <form id="form" method="post" class="card mt-6 space-y-4">
+      <h1 class="page-title">Create account</h1>
+      <div>
+        <label class="label" for="name">Full name</label>
+        <input class="input" id="name" name="name" autocomplete="name" minlength="2" required />
+      </div>
+      <div>
+        <label class="label" for="email">E-mail</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="phone">Phone</label>
+          <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div>
+          <label class="label" for="district">District</label>
+          <select class="input" id="district" name="district" required></select>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="password">Password (at least 8 characters)</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+      </div>
+      <div>
+        <label class="label" for="confirm">Confirm password</label>
+        <input class="input" id="confirm" type="password" autocomplete="new-password" minlength="8" required />
+      </div>
+      <button class="btn-primary w-full" type="submit">Register</button>
+      <p class="muted">Already registered? <a class="link" href="/login.html">Log in</a></p>
+    </form>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async () => {
+      const { user, meta } = await initPage();
+      if (user) return location.replace("/dashboard.html"); // already logged in
+      const form = document.getElementById("form");
+      fillSelect(form.elements.district, meta.districts, { placeholder: "Choose district" });
+      onSubmit(form, async (data) => {
+        if (data.password !== document.getElementById("confirm").value) {
+          throw new Error("The two passwords do not match");
+        }
+        const result = await api("/auth/register", { method: "POST", body: data });
+        Auth.save(result.token);
+        location.href = "/dashboard.html";
+      });
+    })();
+  </script>
+</body>
+</html>

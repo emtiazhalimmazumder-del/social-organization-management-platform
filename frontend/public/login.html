@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-md p-4 sm:p-6">
+    <form id="form" method="post" class="card mt-6 space-y-4">
+      <h1 class="page-title">Log in</h1>
+      <div>
+        <label class="label" for="email">E-mail</label>
+        <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div>
+        <label class="label" for="password">Password</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn-primary w-full" type="submit">Log in</button>
+      <p class="muted"><a class="link" href="/forgot-password.html">Forgot your password?</a></p>
+      <p class="muted">No account? <a class="link" href="/register.html">Register</a></p>
+    </form>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async () => {
+      const { user } = await initPage();
+      if (user) return location.replace("/dashboard.html"); // already logged in
+      onSubmit(document.getElementById("form"), async (data) => {
+        const result = await api("/auth/login", { method: "POST", body: data });
+        Auth.save(result.token);
+        // Only follow "next" when it points inside this website.
+        const next = new URLSearchParams(location.search).get("next");
+        const safe = next && new URL(next, location.origin).origin === location.origin;
+        location.href = safe ? next : "/dashboard.html";
+      });
+    })();
+  </script>
+</body>
+</html>

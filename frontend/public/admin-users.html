@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Members - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div>
+      <h1 class="page-title">Members and volunteers</h1>
+      <p class="muted mt-1">Choose which members are designated volunteers, manage admins and remove accounts.</p>
+    </div>
+
+    <form id="filters" class="card grid gap-3 sm:grid-cols-4">
+      <input class="input" name="search" type="search" placeholder="Search name, e-mail or phone" aria-label="Search" />
+      <select class="input" name="district" aria-label="District"></select>
+      <select class="input" name="volunteer" aria-label="Volunteer">
+        <option value="">Everyone</option>
+        <option value="true">Volunteers only</option>
+        <option value="false">Not volunteers</option>
+      </select>
+      <button class="btn-primary" type="submit">Search</button>
+    </form>
+
+    <div id="list" class="space-y-3"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async () => {
+      const { user, meta } = await initPage({ admin: true });
+      const filters = document.getElementById("filters");
+      const list = document.getElementById("list");
+      fillSelect(filters.elements.district, meta.districts, { placeholder: "All districts" });
+
+      async function load() {
+        const members = await api("/users", { params: formData(filters) });
+        list.innerHTML = members.length
+          ? members.map((m) => `
+              <div class="card flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p class="font-semibold">${esc(m.name)}
+                    ${m.role === "admin" ? badge("admin", "blue") : ""}
+                    ${m.is_volunteer ? badge("volunteer", "green") : ""}</p>
+                  <p class="muted">${esc(m.email)} · ${esc(m.phone)} · ${esc(m.district)}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button class="btn-primary btn-sm" data-id="${m.id}" data-volunteer="${!m.is_volunteer}">
+                    ${m.is_volunteer ? "Remove volunteer" : "Make volunteer"}</button>
+                  ${m.id === user.id ? "" : `<button class="btn-outline btn-sm" data-id="${m.id}"
+                    data-role="${m.role === "admin" ? "member" : "admin"}">${m.role === "admin" ? "Remove admin" : "Make admin"}</button>
+                  <button class="btn-danger btn-sm" data-delete="${m.id}" data-name="${esc(m.name)}">Delete</button>`}
+                </div>
+              </div>`).join("")
+          : '<p class="empty">No members match these filters.</p>';
+      }
+
+      list.addEventListener("click", async (event) => {
+        const remove = event.target.closest("button[data-delete]");
+        if (remove) {
+          if (!confirm(`Delete the account of ${remove.dataset.name}? This cannot be undone.`)) return;
+          try {
+            await api(`/users/${remove.dataset.delete}`, { method: "DELETE" });
+            toast("Account deleted");
+            await load();
+          } catch (error) {
+            toast(error.message, "error");
+          }
+          return;
+        }
+        const button = event.target.closest("button[data-id]");
+        if (!button) return;
+        const body = button.dataset.role
+          ? { role: button.dataset.role }
+          : { is_volunteer: button.dataset.volunteer === "true" };
+        if (body.role && !confirm(`Change this member's role to ${body.role}?`)) return;
+        try {
+          await api(`/users/${button.dataset.id}`, { method: "PATCH", body });
+          toast("Member updated");
+          await load();
+        } catch (error) {
+          toast(error.message, "error");
+        }
+      });
+
+      onSubmit(filters, load);
+      await load();
+    })().catch((error) => toast(error.message, "error"));
+  </script>
+</body>
+</html>

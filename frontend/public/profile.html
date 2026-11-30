@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My profile - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-md p-4 sm:p-6">
+    <!-- Shown once the saved values are loaded -->
+    <div id="content" class="mt-6 hidden space-y-6">
+      <form id="form" class="card space-y-4">
+        <h1 class="page-title">My profile</h1>
+        <p id="account" class="muted"></p>
+        <div>
+          <label class="label" for="name">Full name</label>
+          <input class="input" id="name" name="name" minlength="2" required />
+        </div>
+        <div>
+          <label class="label" for="phone">Phone</label>
+          <input class="input" id="phone" name="phone" type="tel" required />
+        </div>
+        <div>
+          <label class="label" for="district">District</label>
+          <select class="input" id="district" name="district" required></select>
+        </div>
+        <button class="btn-primary w-full" type="submit">Save changes</button>
+      </form>
+
+      <form id="password-form" method="post" class="card space-y-4">
+        <h2 class="section-title">Change password</h2>
+        <div>
+          <label class="label" for="current_password">Current password</label>
+          <input class="input" id="current_password" name="current_password" type="password" autocomplete="current-password" required />
+        </div>
+        <div>
+          <label class="label" for="new_password">New password (at least 8 characters)</label>
+          <input class="input" id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required />
+        </div>
+        <div>
+          <label class="label" for="confirm_password">Confirm new password</label>
+          <input class="input" id="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required />
+        </div>
+        <button class="btn-primary w-full" type="submit">Change password</button>
+        <p class="muted">Other devices will be logged out.</p>
+      </form>
+
+      <form id="delete-form" method="post" class="card space-y-4 border-red-200">
+        <h2 class="section-title text-red-700">Delete account</h2>
+        <p class="muted">This permanently removes your account, donor profile, assistance requests and SOS history.</p>
+        <div>
+          <label class="label" for="delete_password">Your password</label>
+          <input class="input" id="delete_password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn-danger w-full" type="submit">Delete my account</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async () => {
+      const { user, meta } = await initPage({ auth: true });
+      const form = document.getElementById("form");
+      const passwordForm = document.getElementById("password-form");
+      const deleteForm = document.getElementById("delete-form");
+      fillSelect(form.elements.district, meta.districts, { selected: user.district });
+      form.elements.name.value = user.name;
+      form.elements.phone.value = user.phone;
+      document.getElementById("account").textContent =
+        `${user.email} (${user.role}${user.is_volunteer ? ", volunteer" : ""})`;
+      document.getElementById("content").classList.remove("hidden");
+
+      onSubmit(form, async (data) => {
+        await api("/auth/me", { method: "PUT", body: data });
+        toast("Profile saved");
+      });
+
+      onSubmit(passwordForm, async (data) => {
+        if (data.new_password !== document.getElementById("confirm_password").value) {
+          throw new Error("The two new passwords do not match");
+        }
+        const result = await api("/auth/change-password", { method: "POST", body: data });
+        Auth.save(result.token); // the old login stops working, so keep the new one
+        passwordForm.reset();
+        toast("Password changed");
+      });
+
+      onSubmit(deleteForm, async (data) => {
+        if (!confirm("Delete your account permanently? This cannot be undone.")) return;
+        await api("/auth/delete-account", { method: "POST", body: data });
+        Auth.clear();
+        location.href = "/";
+      });
+    })();
+  </script>
+</body>
+</html>

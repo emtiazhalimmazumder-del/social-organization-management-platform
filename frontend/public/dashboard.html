@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
+    <div>
+      <h1 id="welcome" class="page-title">Dashboard</h1>
+      <p id="role" class="muted mt-1"></p>
+    </div>
+
+    <section id="stats" class="grid grid-cols-2 gap-4 lg:grid-cols-4"></section>
+
+    <section>
+      <h2 class="section-title">Services</h2>
+      <div id="features" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Recent activity</h2>
+      <ul id="activity" class="divide-y divide-gray-100"></ul>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async () => {
+      const { user, meta } = await initPage({ auth: true });
+      document.getElementById("welcome").textContent = `Welcome, ${user.name}`;
+      document.getElementById("role").textContent =
+        `${user.role === "admin" ? "Admin" : "Member"}${user.is_volunteer ? " and volunteer" : ""} in ${user.district}`;
+
+      document.getElementById("features").innerHTML = meta.features.length
+        ? meta.features.map((f) => `
+            <a href="${esc(f.page)}" class="card block hover:border-emerald-600">
+              <h3 class="font-semibold">${esc(f.title)}</h3>
+              <p class="muted mt-2">${esc(f.description)}</p>
+            </a>`).join("")
+        : '<p class="empty">No services have been added yet.</p>';
+
+      try {
+        const data = await api("/dashboard");
+        document.getElementById("stats").innerHTML = data.stats.map((s) => `
+          <div class="card">
+            <p class="muted">${esc(s.label)}</p>
+            <p class="mt-1 text-3xl font-bold text-emerald-800">${esc(s.value)}</p>
+          </div>`).join("");
+        document.getElementById("activity").innerHTML = data.activity.length
+          ? data.activity.map((a) => `
+              <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+                <a class="link" href="${esc(a.link)}">${esc(a.text)}</a>
+                <span class="muted">${esc(formatDate(a.time))}</span>
+              </li>`).join("")
+          : '<li class="muted py-3">Nothing yet.</li>';
+      } catch (error) {
+        toast(error.message, "error");
+      }
+    })();
+  </script>
+</body>
+</html>

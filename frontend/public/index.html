@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Organization Management Platform</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+
+  <section class="bg-emerald-800 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <h1 class="max-w-2xl text-3xl font-bold sm:text-4xl">Social Organization Management Platform</h1>
+      <p class="mt-3 max-w-2xl text-emerald-100">
+        Bring members, volunteers and people in need together: coordinate help quickly and keep your community safe.
+      </p>
+      <div id="hero-actions" class="mt-6 flex flex-wrap gap-3"></div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl p-4 sm:p-6">
+    <h2 class="section-title">Services</h2>
+    <div id="features" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async () => {
+      const { user, meta } = await initPage();
+      document.getElementById("hero-actions").innerHTML = user
+        ? '<a class="btn bg-white text-emerald-800" href="/dashboard.html">Open dashboard</a>'
+        : '<a class="btn bg-white text-emerald-800" href="/register.html">Become a member</a><a class="btn border border-white/60 text-white" href="/login.html">Log in</a>';
+      document.getElementById("features").innerHTML = meta.features.length
+        ? meta.features.map((f) => `
+            <a href="${esc(f.page)}" class="card block hover:border-emerald-600">
+              <h3 class="font-semibold">${esc(f.title)}</h3>
+              <p class="muted mt-2">${esc(f.description)}</p>
+            </a>`).join("")
+        : '<p class="empty">No services have been added yet.</p>';
+    })();
+  </script>
+</body>
+</html>
