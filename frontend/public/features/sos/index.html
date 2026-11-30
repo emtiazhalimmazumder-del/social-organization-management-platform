@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emergency SOS - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div>
+      <h1 class="page-title">Emergency SOS</h1>
+      <p class="muted mt-1">In a life-threatening emergency, also call the national emergency number <a class="link" href="tel:999">999</a>.</p>
+    </div>
+
+    <!-- List view -->
+    <div id="list-view" class="hidden space-y-4">
+      <div id="active-banner"></div>
+
+      <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+        <button class="tab" data-tab="send" role="tab">Send SOS</button>
+        <button class="tab" data-tab="mine" role="tab">My alerts</button>
+        <button id="board-tab" class="tab hidden" data-tab="board" role="tab">Volunteer board</button>
+      </div>
+
+      <section data-panel="send">
+        <form id="sos-form" class="card grid gap-4 lg:grid-cols-2">
+          <div class="space-y-3">
+            <label class="block"><span class="label">Type of emergency</span><select class="input" name="emergency_type" required></select></label>
+            <label class="block"><span class="label">Your phone</span><input class="input" name="phone" type="tel" required /></label>
+            <label class="block"><span class="label">District</span><select class="input" name="district" required></select></label>
+            <label class="block"><span class="label">Place or landmark (optional)</span><input class="input" name="location_note" maxlength="200" placeholder="e.g. 2nd floor, beside the mosque" /></label>
+            <label class="block"><span class="label">What happened? (optional)</span><textarea class="input" name="message" rows="3" maxlength="500"></textarea></label>
+          </div>
+          <div class="space-y-3">
+            <p class="label">Your location (use the button, or tap the map)</p>
+            <button id="sos-here" class="btn-outline w-full" type="button">Use my location</button>
+            <div id="sos-map" class="map-box"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <input class="input" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Latitude" aria-label="Latitude" required />
+              <input class="input" name="longitude" type="number" step="any" min="-180" max="180" placeholder="Longitude" aria-label="Longitude" required />
+            </div>
+          </div>
+          <button class="btn-danger py-4 text-xl lg:col-span-2" type="submit">SEND SOS</button>
+        </form>
+      </section>
+
+      <section data-panel="mine" class="hidden">
+        <div id="mine-list" class="grid gap-3 md:grid-cols-2"></div>
+      </section>
+
+      <section data-panel="board" class="hidden space-y-3">
+        <form id="board-filter" class="card grid gap-3 sm:grid-cols-4">
+          <select class="input" name="status" aria-label="Status"></select>
+          <select class="input" name="emergency_type" aria-label="Emergency type"></select>
+          <select class="input" name="district" aria-label="District"></select>
+          <button class="btn-primary" type="submit">Filter</button>
+        </form>
+        <p class="muted">This list refreshes every 15 seconds.</p>
+        <div id="board-list" class="grid gap-3 md:grid-cols-2"></div>
+      </section>
+    </div>
+
+    <!-- One alert -->
+    <div id="detail-view" class="hidden space-y-4">
+      <a class="link" href="/features/sos/">&larr; All alerts</a>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="space-y-4">
+          <div id="detail-info" class="card"></div>
+          <div id="detail-actions" class="flex flex-wrap gap-2"></div>
+          <div class="card">
+            <h2 class="section-title">Volunteers responding</h2>
+            <div id="detail-responders" class="space-y-2"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-title">Updates</h2>
+            <ul id="detail-updates" class="space-y-2"></ul>
+            <form id="update-form" class="mt-3 hidden flex gap-2">
+              <input class="input" name="message" maxlength="300" placeholder="Write an update" aria-label="Update" required />
+              <button class="btn-primary" type="submit">Post</button>
+            </form>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div id="detail-map" class="map-box lg:h-96"></div>
+          <div class="card">
+            <h2 class="section-title">Nearest open shelters</h2>
+            <div id="detail-shelters" class="space-y-2"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-title">E-mail notifications</h2>
+            <div id="detail-notifications" class="space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/features/sos/sos.js"></script>
+</body>
+</html>
