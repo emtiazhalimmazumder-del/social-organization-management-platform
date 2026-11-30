@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Disaster Shelters - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Disaster Shelters</h1>
+        <p class="muted mt-1">Nearby shelters, emergency assistance, weather and preparedness alerts.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/shelters/manage.html">Manage</a>
+    </div>
+
+    <div id="urgent" class="space-y-2"></div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="shelters" role="tab">Shelters map</button>
+      <button class="tab" data-tab="weather" role="tab">Weather and alerts</button>
+      <button class="tab" data-tab="help" role="tab">Request help</button>
+      <button class="tab" data-tab="mine" role="tab">My requests</button>
+    </div>
+
+    <!-- Shelters -->
+    <section data-panel="shelters" class="space-y-4">
+      <form id="shelter-search" class="card grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <input class="input" name="search" type="search" placeholder="Name or address" aria-label="Name or address" />
+        <select class="input" name="district" aria-label="District"></select>
+        <select class="input" name="disaster_type" aria-label="Disaster type"></select>
+        <select class="input" name="radius_km" aria-label="Distance"></select>
+        <button class="btn-primary" type="submit">Search</button>
+        <button id="near-me" class="btn-outline" type="button">Use my location</button>
+      </form>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div id="shelter-map" class="map-box lg:sticky lg:top-4 lg:h-[32rem]"></div>
+        <div id="shelter-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Weather and alerts -->
+    <section data-panel="weather" class="hidden space-y-4">
+      <form id="weather-form" class="card flex flex-wrap gap-3">
+        <select class="input w-auto" name="district" aria-label="District"></select>
+        <button class="btn-primary" type="submit">Show weather</button>
+        <button id="weather-here" class="btn-outline" type="button">Use my location</button>
+      </form>
+      <div id="weather" class="space-y-4"></div>
+      <h2 class="section-title">Disaster alerts</h2>
+      <div id="alert-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Request help -->
+    <section data-panel="help" class="hidden">
+      <div id="help-login" class="empty hidden">
+        <a class="link" href="/login.html?next=/features/shelters/%23help">Log in</a> to request emergency assistance.
+      </div>
+      <form id="help-form" class="card hidden grid gap-4 lg:grid-cols-2">
+        <div class="space-y-3">
+          <label class="block"><span class="label">Help needed</span><select class="input" name="assistance_type" required></select></label>
+          <label class="block"><span class="label">Number of people</span><input class="input" name="people_count" type="number" min="1" max="500" value="1" required /></label>
+          <label class="block"><span class="label">Your name</span><input class="input" name="name" required minlength="2" /></label>
+          <label class="block"><span class="label">Phone</span><input class="input" name="phone" type="tel" required /></label>
+          <label class="block"><span class="label">Details (optional)</span><textarea class="input" name="description" rows="3" maxlength="300"></textarea></label>
+        </div>
+        <div class="space-y-3">
+          <p class="label">Your location (use the button, or tap the map)</p>
+          <button id="help-here" class="btn-outline w-full" type="button">Use my location</button>
+          <div id="help-map" class="map-box"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <input class="input" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Latitude" aria-label="Latitude" required />
+            <input class="input" name="longitude" type="number" step="any" min="-180" max="180" placeholder="Longitude" aria-label="Longitude" required />
+          </div>
+        </div>
+        <button class="btn-danger lg:col-span-2" type="submit">Request emergency assistance</button>
+      </form>
+    </section>
+
+    <!-- My requests -->
+    <section data-panel="mine" class="hidden space-y-3">
+      <div id="mine-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/features/shelters/common.js"></script>
+  <script src="/features/shelters/shelters.js"></script>
+</body>
+</html>

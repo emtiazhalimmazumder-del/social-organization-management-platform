@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Shelters - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage disaster response</h1>
+      <a class="btn-outline" href="/features/shelters/">Back to shelters</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="requests" role="tab">Assistance requests</button>
+      <button class="tab hidden" data-tab="shelters" data-admin role="tab">Shelters</button>
+      <button class="tab hidden" data-tab="alerts" data-admin role="tab">Alerts</button>
+    </div>
+
+    <section data-panel="requests" class="space-y-3">
+      <form id="request-filter" class="card flex flex-wrap gap-3">
+        <select class="input w-auto" name="status" aria-label="Status"></select>
+        <button class="btn-primary" type="submit">Filter</button>
+      </form>
+      <div id="request-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <section data-panel="shelters" class="hidden space-y-4">
+      <form id="shelter-form" class="card grid gap-4 lg:grid-cols-2">
+        <h2 id="shelter-title" class="section-title lg:col-span-2">Add a shelter</h2>
+        <div class="space-y-3">
+          <label class="block"><span class="label">Name</span><input class="input" name="name" required minlength="2" maxlength="120" /></label>
+          <label class="block"><span class="label">Address</span><input class="input" name="address" required minlength="2" maxlength="200" /></label>
+          <label class="block"><span class="label">District</span><select class="input" name="district" required></select></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label><span class="label">Capacity</span><input class="input" name="capacity" type="number" min="1" required /></label>
+            <label><span class="label">People now</span><input class="input" name="occupancy" type="number" min="0" value="0" required /></label>
+          </div>
+          <label class="block"><span class="label">Contact phone</span><input class="input" name="contact_phone" type="tel" required /></label>
+          <label class="block"><span class="label">Facilities</span><input class="input" name="facilities" maxlength="300" /></label>
+          <label class="block"><span class="label">Status</span><select class="input" name="status"></select></label>
+          <fieldset><legend class="label">Used for</legend><div id="types" class="flex flex-wrap gap-3 text-sm"></div></fieldset>
+        </div>
+        <div class="space-y-3">
+          <p class="label">Position (tap the map, use your location, or type it)</p>
+          <button id="shelter-here" class="btn-outline w-full" type="button">Use my location</button>
+          <div id="shelter-map" class="map-box"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <input class="input" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Latitude" aria-label="Latitude" required />
+            <input class="input" name="longitude" type="number" step="any" min="-180" max="180" placeholder="Longitude" aria-label="Longitude" required />
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">Save shelter</button>
+        <button id="shelter-reset" class="btn-outline" type="button">Clear form</button>
+      </form>
+      <div id="shelter-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <section data-panel="alerts" class="hidden space-y-4">
+      <form id="alert-form" class="card grid gap-4 sm:grid-cols-2">
+        <h2 class="section-title sm:col-span-2">Publish an alert</h2>
+        <label class="sm:col-span-2"><span class="label">Title</span><input class="input" name="title" required minlength="3" maxlength="120" /></label>
+        <label class="sm:col-span-2"><span class="label">Message and what to do</span><textarea class="input" name="message" rows="3" required minlength="5" maxlength="600"></textarea></label>
+        <label><span class="label">Disaster type</span><select class="input" name="disaster_type" required></select></label>
+        <label><span class="label">Severity</span><select class="input" name="severity" required></select></label>
+        <label><span class="label">District</span><select class="input" name="district"></select></label>
+        <label><span class="label">Show until (optional)</span><input class="input" name="expires_on" type="date" /></label>
+        <button class="btn-danger sm:col-span-2" type="submit">Publish alert</button>
+      </form>
+      <div id="alert-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/features/shelters/common.js"></script>
+  <script src="/features/shelters/manage.js"></script>
+</body>
+</html>
