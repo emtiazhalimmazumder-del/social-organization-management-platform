@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blood Donation - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div>
+      <h1 class="page-title">Blood Donation</h1>
+      <p class="muted mt-1">Find donors, post a blood request, or register to donate.</p>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="donors" role="tab">Find donors</button>
+      <button class="tab" data-tab="requests" role="tab">Blood requests</button>
+      <button class="tab" data-tab="new" role="tab">Request blood</button>
+      <button class="tab" data-tab="me" role="tab">My donor profile</button>
+    </div>
+
+    <!-- Find donors -->
+    <section data-panel="donors" class="space-y-4">
+      <form id="donor-search" class="card grid gap-3 sm:grid-cols-5">
+        <select class="input" name="blood_group" aria-label="Patient blood group"></select>
+        <select class="input" name="district" aria-label="District"></select>
+        <input class="input" name="search" type="search" placeholder="Area or name" aria-label="Area or name" />
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="compatible" checked /> Include compatible groups
+        </label>
+        <button class="btn-primary" type="submit">Search</button>
+      </form>
+      <div id="donor-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Requests -->
+    <section data-panel="requests" class="hidden space-y-4">
+      <form id="request-filter" class="card grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <select class="input" name="blood_group" aria-label="Blood group"></select>
+        <select class="input" name="district" aria-label="District"></select>
+        <select class="input" name="urgency" aria-label="Urgency"></select>
+        <select class="input" name="status" aria-label="Status"></select>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="mine" /> My requests</label>
+        <button class="btn-primary" type="submit">Filter</button>
+      </form>
+      <div id="request-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- New request -->
+    <section data-panel="new" class="hidden">
+      <div id="posted" class="card mb-4 hidden border-emerald-300 bg-emerald-50"></div>
+      <form id="request-form" class="card grid gap-4 sm:grid-cols-2">
+        <p class="muted sm:col-span-2">Anyone can post. Suitable donors in the district are notified by e-mail.</p>
+        <label><span class="label">Your name</span><input class="input" name="requester_name" required minlength="2" /></label>
+        <label><span class="label">Contact phone</span><input class="input" name="contact_phone" type="tel" required /></label>
+        <label><span class="label">Patient blood group</span><select class="input" name="blood_group" required></select></label>
+        <label><span class="label">Units (bags)</span><input class="input" name="units" type="number" min="1" max="10" value="1" required /></label>
+        <label><span class="label">District</span><select class="input" name="district" required></select></label>
+        <label><span class="label">Hospital</span><input class="input" name="hospital" required minlength="2" maxlength="150" /></label>
+        <label><span class="label">Needed by</span><input class="input" name="needed_by" type="date" required /></label>
+        <label><span class="label">Urgency</span><select class="input" name="urgency"></select></label>
+        <label class="sm:col-span-2"><span class="label">Note (optional)</span><textarea class="input" name="note" rows="2" maxlength="300"></textarea></label>
+        <button class="btn-danger sm:col-span-2" type="submit">Post request and notify donors</button>
+      </form>
+    </section>
+
+    <!-- Donor profile -->
+    <section data-panel="me" class="hidden">
+      <div id="me-login" class="empty hidden">
+        <a class="link" href="/login.html?next=/features/blood/%23me">Log in</a> or
+        <a class="link" href="/register.html">create an account</a> to register as a donor.
+      </div>
+      <form id="donor-form" class="card hidden grid gap-4 sm:grid-cols-2">
+        <p id="donor-status" class="sm:col-span-2"></p>
+        <label><span class="label">Blood group</span><select class="input" name="blood_group" required></select></label>
+        <label><span class="label">Phone</span><input class="input" name="phone" type="tel" required /></label>
+        <label><span class="label">District</span><select class="input" name="district" required></select></label>
+        <label><span class="label">Area</span><input class="input" name="area" maxlength="100" placeholder="e.g. Mirpur 10" /></label>
+        <label><span class="label">Last donation date (optional)</span><input class="input" name="last_donation_date" type="date" /></label>
+        <label class="flex items-center gap-2 self-end pb-2 text-sm">
+          <input type="checkbox" name="available" checked /> I am available to donate
+        </label>
+        <button class="btn-primary" type="submit">Save donor profile</button>
+        <button id="donor-delete" class="btn-outline hidden" type="button">Stop being a donor</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="detail" class="w-full max-w-lg rounded-xl p-0 backdrop:bg-black/50">
+    <div class="space-y-3 p-5">
+      <div id="detail-body"></div>
+      <button class="btn-outline w-full" type="button" onclick="this.closest('dialog').close()">Close</button>
+    </div>
+  </dialog>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/blood/blood.js"></script>
+</body>
+</html>
