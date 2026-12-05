@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donation receipt - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>@media print { header, .no-print { display: none !important; } body { background: #fff !important; } }</style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-xl space-y-4 p-4 sm:p-6">
+    <div id="receipt" class="card space-y-4"></div>
+    <div class="no-print flex gap-3">
+      <button id="print" class="btn-primary hidden" type="button">Print receipt</button>
+      <a class="btn-outline" href="/features/campaigns/#mine">Back to my donations</a>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/campaigns/common.js"></script>
+  <script>
+    (async () => {
+      await initPage({ auth: true });
+      const id = new URLSearchParams(location.search).get("id");
+      const box = document.getElementById("receipt");
+      if (!id || !/^\d+$/.test(id)) {
+        box.innerHTML = "<p>Receipt not found.</p>";
+        return;
+      }
+      try {
+        const d = await api(`/donations/${id}`);
+        if (!d.receipt_no) {
+          box.innerHTML = `<p>This donation is <b>${esc(d.status)}</b>. A receipt is issued once it is confirmed.</p>`;
+          return;
+        }
+        const row = (name, value) => `<div class="flex justify-between gap-4 border-b border-gray-100 py-2 text-sm">
+          <span class="text-gray-500">${esc(name)}</span><span class="text-right font-medium">${esc(value)}</span></div>`;
+        box.innerHTML = `
+          <div class="text-center">
+            <p class="text-sm text-gray-500">Social Organization Management Platform</p>
+            <h1 class="text-2xl font-bold text-emerald-800">Donation receipt</h1>
+            <p class="font-mono">${esc(d.receipt_no)}</p>
+          </div>
+          <div>
+            ${row("Campaign", d.campaign_title)}
+            ${row("Donor", d.donor_name)}
+            ${row("Amount", money(d.amount))}
+            ${row("Payment method", methodLabel(d.method))}
+            ${row("Transaction ID", d.transaction_ref || "Cash")}
+            ${row("Date", formatDate(d.created_at))}
+            ${row("Confirmed on", formatDate(d.decided_at))}
+          </div>
+          <p class="text-center text-sm text-gray-500">Thank you for your generosity.</p>`;
+        document.getElementById("print").classList.remove("hidden");
+        document.getElementById("print").addEventListener("click", () => window.print());
+      } catch (error) {
+        box.innerHTML = `<p>${esc(error.message)}</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

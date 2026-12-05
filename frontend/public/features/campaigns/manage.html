@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Campaigns - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage campaigns and donations</h1>
+      <a class="btn-outline" href="/features/campaigns/">Back to campaigns</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="donations" role="tab">Donations</button>
+      <button class="tab" data-tab="campaigns" role="tab">Campaigns</button>
+      <button class="tab" data-tab="reports" role="tab">Reports</button>
+    </div>
+
+    <!-- Donations -->
+    <section data-panel="donations" class="space-y-3">
+      <form id="donation-filters" class="card grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <select class="input" name="status" aria-label="Status"></select>
+        <select class="input" name="campaign_id" aria-label="Campaign"></select>
+        <select class="input" name="method" aria-label="Method"></select>
+        <input class="input" name="search" type="search" placeholder="Donor or transaction ID" aria-label="Search" />
+        <label class="text-xs text-gray-500">From<input class="input mt-1" name="date_from" type="date" /></label>
+        <label class="text-xs text-gray-500">To<input class="input mt-1" name="date_to" type="date" /></label>
+        <button class="btn-primary sm:col-span-2" type="submit">Filter</button>
+        <button id="export" class="btn-outline sm:col-span-2" type="button">Download CSV</button>
+      </form>
+      <div id="donation-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Campaigns -->
+    <section data-panel="campaigns" class="hidden space-y-4">
+      <form id="campaign-form" class="card grid gap-4 sm:grid-cols-2">
+        <h2 id="campaign-title" class="section-title sm:col-span-2">Create a campaign</h2>
+        <label class="sm:col-span-2"><span class="label">Title</span><input class="input" name="title" required minlength="3" maxlength="120" /></label>
+        <label class="sm:col-span-2"><span class="label">Description</span><textarea class="input" name="description" rows="4" required minlength="10" maxlength="2000"></textarea></label>
+        <label><span class="label">Category</span><select class="input" name="category" required></select></label>
+        <label><span class="label">Goal (Tk)</span><input class="input" name="goal_amount" type="number" min="500" max="100000000" required /></label>
+        <label><span class="label">Deadline (optional)</span><input class="input" name="deadline" type="date" /></label>
+        <label class="sm:col-span-2"><span class="label">How donors should send the money</span><textarea class="input" name="payment_info" rows="2" required minlength="5" maxlength="300" placeholder="bKash (send money): 01XXXXXXXXX"></textarea></label>
+        <button class="btn-primary" type="submit">Save campaign</button>
+        <button id="campaign-reset" class="btn-outline" type="button">Clear form</button>
+      </form>
+      <div id="campaign-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Reports -->
+    <section data-panel="reports" class="hidden space-y-4">
+      <form id="report-filters" class="card grid gap-3 sm:grid-cols-4">
+        <select class="input" name="campaign_id" aria-label="Campaign"></select>
+        <label class="text-xs text-gray-500">From<input class="input mt-1" name="date_from" type="date" /></label>
+        <label class="text-xs text-gray-500">To<input class="input mt-1" name="date_to" type="date" /></label>
+        <button class="btn-primary self-end" type="submit">Show report</button>
+      </form>
+      <p id="report-period" class="muted"></p>
+      <div id="report"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/campaigns/common.js"></script>
+  <script src="/features/campaigns/manage.js"></script>
+</body>
+</html>

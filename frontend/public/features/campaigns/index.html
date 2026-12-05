@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donation Campaigns - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Donation Campaigns</h1>
+        <p class="muted mt-1">Support a cause and follow how much has been raised.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/campaigns/manage.html">Manage</a>
+    </div>
+
+    <!-- List view -->
+    <div id="list-view" class="space-y-4">
+      <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+        <button class="tab" data-tab="campaigns" role="tab">Campaigns</button>
+        <button class="tab" data-tab="mine" role="tab">My donations</button>
+      </div>
+
+      <section data-panel="campaigns" class="space-y-4">
+        <form id="filters" class="card grid gap-3 sm:grid-cols-4">
+          <input class="input" name="search" type="search" placeholder="Search campaigns" aria-label="Search" />
+          <select class="input" name="category" aria-label="Category"></select>
+          <select class="input" name="status" aria-label="Status"></select>
+          <button class="btn-primary" type="submit">Search</button>
+        </form>
+        <div id="campaign-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <section data-panel="mine" class="hidden space-y-3">
+        <div id="mine-summary" class="card hidden"></div>
+        <div id="mine-list" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- One campaign -->
+    <div id="detail-view" class="hidden space-y-4">
+      <a class="link" href="/features/campaigns/">&larr; All campaigns</a>
+      <div class="grid gap-4 lg:grid-cols-3">
+        <div class="space-y-4 lg:col-span-2">
+          <div id="detail-info" class="card"></div>
+          <div class="card">
+            <h2 class="section-title">Recent donors</h2>
+            <div id="detail-donors" class="space-y-2"></div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div id="donate-login" class="empty hidden"></div>
+          <div id="donate-closed" class="empty hidden">This campaign is not accepting donations.</div>
+          <form id="donate-form" class="card hidden space-y-3">
+            <h2 class="section-title">Donate</h2>
+            <div id="payment-info" class="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900"></div>
+            <div>
+              <label class="label" for="amount">Amount (Tk)</label>
+              <input class="input" id="amount" name="amount" type="number" min="10" max="1000000" step="1" required />
+              <div class="mt-2 flex flex-wrap gap-2">
+                <button type="button" class="btn-outline btn-sm" data-amount="500">500</button>
+                <button type="button" class="btn-outline btn-sm" data-amount="1000">1,000</button>
+                <button type="button" class="btn-outline btn-sm" data-amount="2000">2,000</button>
+                <button type="button" class="btn-outline btn-sm" data-amount="5000">5,000</button>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="method">How did you pay?</label>
+              <select class="input" id="method" name="method" required></select>
+            </div>
+            <div id="ref-box">
+              <label class="label" for="transaction_ref">Transaction ID</label>
+              <input class="input" id="transaction_ref" name="transaction_ref" minlength="4" maxlength="60" />
+            </div>
+            <div>
+              <label class="label" for="message">Message (optional)</label>
+              <input class="input" id="message" name="message" maxlength="200" />
+            </div>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_anonymous" /> Show my donation as anonymous</label>
+            <button class="btn-primary w-full" type="submit">Submit donation</button>
+            <p class="muted">Send the money first, then enter its transaction ID. An admin checks the payment and confirms it. Only confirmed donations count towards the goal.</p>
+          </form>
+          <div id="donate-done" class="card hidden border-emerald-300 bg-emerald-50"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/campaigns/common.js"></script>
+  <script src="/features/campaigns/campaigns.js"></script>
+</body>
+</html>
