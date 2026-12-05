@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Essentials - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage essentials</h1>
+      <a class="btn-outline" href="/features/essentials/">Back to the drive</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="incoming" role="tab">Incoming donations</button>
+      <button class="tab" data-tab="needs" role="tab">Help requests</button>
+      <button class="tab" data-tab="distribute" role="tab">Give out items</button>
+      <button class="tab" data-tab="inventory" role="tab">Inventory</button>
+      <button class="tab hidden" data-tab="points" data-admin role="tab">Collection points</button>
+      <button class="tab hidden" data-tab="types" data-admin role="tab">Item types</button>
+    </div>
+
+    <!-- Incoming -->
+    <section data-panel="incoming" class="space-y-3">
+      <form id="offer-filters" class="card flex flex-wrap gap-3">
+        <select class="input w-auto" name="status" aria-label="Status"></select>
+        <select class="input w-auto" name="point_id" aria-label="Collection point"></select>
+        <button class="btn-primary" type="submit">Filter</button>
+      </form>
+      <div id="offer-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Needs -->
+    <section data-panel="needs" class="hidden space-y-3">
+      <form id="need-filters" class="card flex flex-wrap gap-3">
+        <select class="input w-auto" name="status" aria-label="Status"></select>
+        <button class="btn-primary" type="submit">Filter</button>
+      </form>
+      <div id="need-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Distribute -->
+    <section data-panel="distribute" class="hidden">
+      <form id="give-form" class="card space-y-4">
+        <p id="give-link" class="hidden rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900"></p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label><span class="label">Give out from</span><select class="input" name="point_id" required></select></label>
+          <label><span class="label">Receiver's name</span><input class="input" name="beneficiary_name" required minlength="2" /></label>
+          <label><span class="label">Receiver's phone (optional)</span><input class="input" name="beneficiary_phone" type="tel" /></label>
+          <label><span class="label">People in the family</span><input class="input" name="people_count" type="number" min="1" max="50" value="1" required /></label>
+        </div>
+        <div>
+          <p class="label">Items</p>
+          <div id="give-items" class="space-y-2"></div>
+          <button id="give-add" class="btn-outline btn-sm mt-2" type="button">+ Add another item</button>
+        </div>
+        <label class="block"><span class="label">Note (optional)</span><input class="input" name="note" maxlength="300" /></label>
+        <div class="flex gap-3">
+          <button class="btn-primary" type="submit">Record distribution</button>
+          <button id="give-clear" class="btn-outline" type="button">Clear</button>
+        </div>
+      </form>
+      <h2 class="section-title mt-6">Recent distributions</h2>
+      <div id="give-history" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Inventory -->
+    <section data-panel="inventory" class="hidden space-y-4">
+      <form id="stock-filters" class="card grid gap-3 sm:grid-cols-4">
+        <select class="input" name="point_id" aria-label="Collection point"></select>
+        <select class="input" name="category" aria-label="Category"></select>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="low_only" /> Low stock only</label>
+        <button class="btn-primary" type="submit">Show</button>
+      </form>
+      <div id="stock-list" class="grid gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+      <form id="adjust-form" class="card hidden grid gap-3 sm:grid-cols-6">
+        <h2 class="section-title sm:col-span-6">Correct the stock (admin)</h2>
+        <select class="input sm:col-span-2" name="point_id" required aria-label="Collection point"></select>
+        <select class="input sm:col-span-2" name="item_type_id" required aria-label="Item"></select>
+        <select class="input" name="condition" aria-label="Condition"><option value="used">Used</option><option value="new">New</option></select>
+        <input class="input" name="change" type="number" step="1" placeholder="+5 or -3" required aria-label="Change" />
+        <input class="input sm:col-span-5" name="note" required minlength="3" maxlength="200" placeholder="Reason, for example: damaged items thrown away" aria-label="Reason" />
+        <button class="btn-primary" type="submit">Apply</button>
+      </form>
+      <h2 class="section-title">Stock history</h2>
+      <div id="movement-list" class="card divide-y divide-gray-100 p-0"></div>
+    </section>
+
+    <!-- Points -->
+    <section data-panel="points" class="hidden space-y-4">
+      <form id="point-form" class="card grid gap-4 lg:grid-cols-2">
+        <h2 id="point-title" class="section-title lg:col-span-2">Add a collection point</h2>
+        <div class="space-y-3">
+          <label class="block"><span class="label">Name</span><input class="input" name="name" required minlength="2" maxlength="120" /></label>
+          <label class="block"><span class="label">Address</span><input class="input" name="address" required minlength="2" maxlength="200" /></label>
+          <label class="block"><span class="label">District</span><select class="input" name="district" required></select></label>
+          <label class="block"><span class="label">Phone</span><input class="input" name="phone" type="tel" required /></label>
+          <label class="block"><span class="label">Opening hours</span><input class="input" name="open_hours" maxlength="100" placeholder="Sat-Thu 10:00-18:00" /></label>
+          <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" checked /> Accepting donations</label>
+        </div>
+        <div class="space-y-3">
+          <p class="label">Position (tap the map, use your location, or type it)</p>
+          <button id="point-here" class="btn-outline w-full" type="button">Use my location</button>
+          <div id="point-map" class="map-box"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <input class="input" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Latitude" aria-label="Latitude" required />
+            <input class="input" name="longitude" type="number" step="any" min="-180" max="180" placeholder="Longitude" aria-label="Longitude" required />
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">Save collection point</button>
+        <button id="point-reset" class="btn-outline" type="button">Clear form</button>
+      </form>
+      <div id="point-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Item types -->
+    <section data-panel="types" class="hidden space-y-4">
+      <form id="type-form" class="card grid gap-3 sm:grid-cols-4">
+        <h2 class="section-title sm:col-span-4">Add an item type</h2>
+        <select class="input" name="category" required aria-label="Category"></select>
+        <input class="input sm:col-span-2" name="name" required minlength="2" maxlength="80" placeholder="For example: Raincoats" aria-label="Name" />
+        <button class="btn-primary" type="submit">Add</button>
+      </form>
+      <div id="type-list" class="grid gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/features/essentials/common.js"></script>
+  <script src="/features/essentials/manage.js"></script>
+</body>
+</html>

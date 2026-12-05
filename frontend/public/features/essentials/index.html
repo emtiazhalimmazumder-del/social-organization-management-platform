@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Essentials Drive - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Essentials Drive</h1>
+        <p class="muted mt-1">Donate clothes, blankets and other essentials, or ask for them if you need help.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/essentials/manage.html">Manage</a>
+    </div>
+
+    <div id="impact" class="grid grid-cols-2 gap-3 lg:grid-cols-4"></div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="points" role="tab">Collection points</button>
+      <button class="tab" data-tab="donate" role="tab">Donate items</button>
+      <button class="tab" data-tab="need" role="tab">I need help</button>
+      <button class="tab" data-tab="activity" role="tab">My activity</button>
+    </div>
+
+    <!-- Collection points -->
+    <section data-panel="points" class="space-y-4">
+      <form id="point-search" class="card grid gap-3 sm:grid-cols-4">
+        <input class="input" name="search" type="search" placeholder="Name or address" aria-label="Name or address" />
+        <select class="input" name="district" aria-label="District"></select>
+        <button class="btn-primary" type="submit">Search</button>
+        <button id="near-me" class="btn-outline" type="button">Use my location</button>
+      </form>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div id="point-map" class="map-box lg:sticky lg:top-4 lg:h-[30rem]"></div>
+        <div id="point-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Donate -->
+    <section data-panel="donate" class="hidden">
+      <div id="donate-login" class="empty hidden"></div>
+      <form id="donate-form" class="card hidden space-y-4">
+        <p class="muted">Tell us what you will bring. Volunteers count the items when you arrive, and only then do they join the stock.</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label><span class="label">Collection point</span><select class="input" name="point_id" required></select></label>
+          <label id="campaign-box" class="hidden"><span class="label">Support a campaign (optional)</span><select class="input" name="campaign_id"></select></label>
+        </div>
+        <div>
+          <p class="label">What will you bring?</p>
+          <div id="donate-items" class="space-y-2"></div>
+          <button id="donate-add" class="btn-outline btn-sm mt-2" type="button">+ Add another item</button>
+        </div>
+        <label class="block"><span class="label">Note (optional)</span><input class="input" name="note" maxlength="300" placeholder="When will you come?" /></label>
+        <button class="btn-primary w-full" type="submit">Pledge this donation</button>
+      </form>
+    </section>
+
+    <!-- I need help -->
+    <section data-panel="need" class="hidden">
+      <div id="need-login" class="empty hidden"></div>
+      <form id="need-form" class="card hidden space-y-4">
+        <p class="muted">Ask for what your family needs. A volunteer will review your request and hand over the items from a collection point.</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label><span class="label">Your name</span><input class="input" name="name" required minlength="2" /></label>
+          <label><span class="label">Phone</span><input class="input" name="phone" type="tel" required /></label>
+          <label><span class="label">District</span><select class="input" name="district" required></select></label>
+          <label><span class="label">People in your family</span><input class="input" name="people_count" type="number" min="1" max="50" value="1" required /></label>
+          <label class="sm:col-span-2"><span class="label">Address</span><input class="input" name="address" required minlength="2" maxlength="200" /></label>
+        </div>
+        <div>
+          <p class="label">What do you need?</p>
+          <div id="need-items" class="space-y-2"></div>
+          <button id="need-add" class="btn-outline btn-sm mt-2" type="button">+ Add another item</button>
+        </div>
+        <label class="block"><span class="label">Note (optional)</span><input class="input" name="note" maxlength="300" /></label>
+        <button class="btn-danger w-full" type="submit">Send request</button>
+      </form>
+    </section>
+
+    <!-- My activity -->
+    <section data-panel="activity" class="hidden space-y-4">
+      <div id="activity-login" class="empty hidden"></div>
+      <div id="activity-box" class="hidden space-y-4">
+        <h2 class="section-title">My donations</h2>
+        <div id="my-offers" class="space-y-3"></div>
+        <h2 class="section-title">My help requests</h2>
+        <div id="my-needs" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/features/essentials/common.js"></script>
+  <script src="/features/essentials/essentials.js"></script>
+</body>
+</html>
