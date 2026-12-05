@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food Rescue - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Food Rescue</h1>
+        <p class="muted mt-1">Restaurants share leftover food. Volunteers collect it and deliver it to people who need a meal.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/food/manage.html">Manage</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="board" role="tab">Food available</button>
+      <button class="tab" data-tab="pickups" role="tab">My pickups</button>
+      <button class="tab" data-tab="restaurant" role="tab">My restaurant</button>
+      <button class="tab" data-tab="impact" role="tab">Impact</button>
+    </div>
+
+    <!-- Board -->
+    <section data-panel="board" class="space-y-4">
+      <form id="filters" class="card grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <input class="input" name="search" type="search" placeholder="Search food or restaurant" aria-label="Search" />
+        <select class="input" name="district" aria-label="District"></select>
+        <select class="input" name="food_type" aria-label="Food type"></select>
+        <select class="input" name="state" aria-label="Status"></select>
+        <button class="btn-primary" type="submit">Search</button>
+        <button id="near-me" class="btn-outline" type="button">Use my location</button>
+      </form>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div id="food-map" class="map-box lg:sticky lg:top-4 lg:h-[30rem]"></div>
+        <div id="listing-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- My pickups -->
+    <section data-panel="pickups" class="hidden space-y-3">
+      <div id="pickups-login" class="empty hidden"></div>
+      <div id="pickups-box" class="hidden space-y-3">
+        <p class="muted">Only designated volunteers can collect food. Ask an admin to make you a volunteer.</p>
+        <select id="pickup-status" class="input w-auto" aria-label="Show">
+          <option value="active">In progress</option><option value="all">All my pickups</option>
+        </select>
+        <div id="pickup-list" class="grid gap-3 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- My restaurant -->
+    <section data-panel="restaurant" class="hidden space-y-4">
+      <div id="restaurant-login" class="empty hidden"></div>
+      <div id="restaurant-box" class="hidden space-y-4">
+        <div id="restaurant-summary" class="card hidden"></div>
+        <form id="restaurant-form" class="card hidden grid gap-4 lg:grid-cols-2">
+          <h2 id="restaurant-title" class="section-title lg:col-span-2">Register your restaurant</h2>
+          <div class="space-y-3">
+            <label class="block"><span class="label">Restaurant name</span><input class="input" name="name" required minlength="2" maxlength="120" /></label>
+            <label class="block"><span class="label">Address</span><input class="input" name="address" required minlength="2" maxlength="200" /></label>
+            <label class="block"><span class="label">District</span><select class="input" name="district" required></select></label>
+            <label class="block"><span class="label">Phone</span><input class="input" name="phone" type="tel" required /></label>
+          </div>
+          <div class="space-y-3">
+            <p class="label">Position (tap the map, use your location, or type it)</p>
+            <button id="restaurant-here" class="btn-outline w-full" type="button">Use my location</button>
+            <div id="restaurant-map" class="map-box"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <input class="input" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Latitude" aria-label="Latitude" required />
+              <input class="input" name="longitude" type="number" step="any" min="-180" max="180" placeholder="Longitude" aria-label="Longitude" required />
+            </div>
+          </div>
+          <button class="btn-primary lg:col-span-2" type="submit">Save restaurant</button>
+        </form>
+
+        <form id="listing-form" class="card hidden grid gap-4 sm:grid-cols-2">
+          <h2 class="section-title sm:col-span-2">Report leftover food</h2>
+          <p class="muted sm:col-span-2">Volunteers are e-mailed. Only share food that is still safe to eat, and set an honest best-before time.</p>
+          <label class="sm:col-span-2"><span class="label">What is it?</span><input class="input" name="title" required minlength="3" maxlength="120" placeholder="For example: Chicken biryani" /></label>
+          <label><span class="label">Type of food</span><select class="input" name="food_type" required></select></label>
+          <label><span class="label">Number of portions</span><input class="input" name="portions_total" type="number" min="1" max="1000" value="10" required /></label>
+          <label><span class="label">Ready from</span><input class="input" name="ready_at" type="datetime-local" required /></label>
+          <label><span class="label">Best before</span><input class="input" name="expires_at" type="datetime-local" required /></label>
+          <label class="sm:col-span-2"><span class="label">Details (optional)</span><textarea class="input" name="description" rows="2" maxlength="500"></textarea></label>
+          <label class="sm:col-span-2"><span class="label">Pickup instructions (optional)</span><input class="input" name="pickup_note" maxlength="200" /></label>
+          <button class="btn-danger sm:col-span-2" type="submit">Report this food</button>
+        </form>
+
+        <div id="owner-requests-box" class="hidden space-y-3">
+          <h2 class="section-title">Pickup requests for your food</h2>
+          <div id="owner-requests" class="grid gap-3 md:grid-cols-2"></div>
+        </div>
+        <div id="my-listings-box" class="hidden space-y-3">
+          <h2 class="section-title">Your food listings</h2>
+          <div id="my-listings" class="grid gap-3 md:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section data-panel="impact" class="hidden">
+      <div id="impact" class="grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
+    </section>
+  </main>
+
+  <dialog id="detail" class="w-full max-w-lg rounded-xl p-0 backdrop:bg-black/50">
+    <div class="space-y-3 p-5">
+      <div id="detail-body"></div>
+      <button class="btn-outline w-full" type="button" onclick="this.closest('dialog').close()">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="deliver" class="w-full max-w-lg rounded-xl p-0 backdrop:bg-black/50">
+    <form id="deliver-form" class="space-y-3 p-5">
+      <h2 class="section-title">Record the delivery</h2>
+      <div>
+        <label class="label" for="shelter">Nearby shelter (optional)</label>
+        <select class="input" id="shelter" name="shelter_id"></select>
+      </div>
+      <div>
+        <label class="label" for="delivered_to">Where did you deliver it?</label>
+        <input class="input" id="delivered_to" name="delivered_to" required minlength="2" maxlength="200" placeholder="For example: People living near Kamalapur station" />
+      </div>
+      <div>
+        <label class="label" for="people_served">How many people ate?</label>
+        <input class="input" id="people_served" name="people_served" type="number" min="1" max="10000" required />
+      </div>
+      <div>
+        <label class="label" for="delivery_note">Note (optional)</label>
+        <input class="input" id="delivery_note" name="note" maxlength="300" />
+      </div>
+      <div class="flex gap-2">
+        <button class="btn-primary flex-1" type="submit">Mark as delivered</button>
+        <button class="btn-outline" type="button" onclick="this.closest('dialog').close()">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/features/food/common.js"></script>
+  <script src="/features/food/food.js"></script>
+</body>
+</html>

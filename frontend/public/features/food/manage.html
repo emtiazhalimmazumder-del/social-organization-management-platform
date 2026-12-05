@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Food Rescue - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage food rescue</h1>
+      <a class="btn-outline" href="/features/food/">Back to food rescue</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="restaurants" role="tab">Restaurants</button>
+      <button class="tab" data-tab="pickups" role="tab">All pickups</button>
+    </div>
+
+    <section data-panel="restaurants" class="space-y-3">
+      <form id="restaurant-filters" class="card grid gap-3 sm:grid-cols-4">
+        <input class="input" name="search" type="search" placeholder="Restaurant or owner name" aria-label="Search" />
+        <select class="input" name="verified" aria-label="Verified"></select>
+        <select class="input" name="status" aria-label="Status"></select>
+        <button class="btn-primary" type="submit">Filter</button>
+      </form>
+      <div id="restaurant-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <section data-panel="pickups" class="hidden space-y-3">
+      <form id="pickup-filters" class="card flex flex-wrap gap-3">
+        <select class="input w-auto" name="status" aria-label="Status"></select>
+        <button class="btn-primary" type="submit">Filter</button>
+      </form>
+      <div id="pickup-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/food/common.js"></script>
+  <script src="/features/food/manage.js"></script>
+</body>
+</html>
