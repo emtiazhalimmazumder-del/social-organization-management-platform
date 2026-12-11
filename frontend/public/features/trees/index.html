@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tree Plantation - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Tree Plantation</h1>
+        <p class="muted mt-1">Join a campaign, register the trees you plant with a photo, and follow how they grow.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/trees/manage.html">Manage</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="campaigns" role="tab">Campaigns</button>
+      <button class="tab" data-tab="plant" role="tab">Register trees</button>
+      <button class="tab" data-tab="mine" role="tab">My trees</button>
+      <button class="tab" data-tab="gallery" role="tab">Gallery</button>
+    </div>
+
+    <section data-panel="campaigns" class="space-y-4">
+      <div id="campaign-list" class="grid gap-4 md:grid-cols-2"></div>
+      <div id="leaders" class="card hidden"></div>
+    </section>
+
+    <section data-panel="plant" class="hidden">
+      <div id="plant-login" class="empty hidden"></div>
+      <div id="plant-none" class="empty hidden">Join an open campaign first (Campaigns tab), then come back to register your trees.</div>
+      <form id="plant-form" class="card hidden grid gap-4 sm:grid-cols-2">
+        <h2 class="section-title sm:col-span-2">Register trees you planted</h2>
+        <label class="sm:col-span-2"><span class="label">Campaign</span><select class="input" name="campaign_id" required></select></label>
+        <div class="sm:col-span-2">
+          <span class="label">Photo of the trees</span>
+          <input class="input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <img id="preview" class="mt-2 hidden max-h-56 rounded-lg border border-gray-200" alt="Preview of the chosen photo" />
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <button id="identify" class="btn-outline btn-sm" type="button" disabled>Identify the tree with AI</button>
+            <span class="muted">The photo is sent to Google Gemini, which suggests the species. Location data is removed first. Use photos of trees only, not of people.</span>
+          </div>
+          <div id="identify-result" class="mt-2"></div>
+        </div>
+        <label><span class="label">Species</span><input class="input" name="species" list="species-list" required minlength="2" maxlength="100" /></label>
+        <datalist id="species-list"></datalist>
+        <label><span class="label">How many trees?</span><input class="input" name="quantity" type="number" min="1" max="100" value="1" required /></label>
+        <label><span class="label">Planted on</span><input class="input" name="planted_on" type="date" required /></label>
+        <div>
+          <span class="label">Where (optional)</span>
+          <div class="flex gap-2"><input class="input" name="latitude" type="number" step="any" min="-90" max="90" placeholder="Latitude" aria-label="Latitude" />
+            <input class="input" name="longitude" type="number" step="any" min="-180" max="180" placeholder="Longitude" aria-label="Longitude" /></div>
+          <button id="locate" class="link mt-1 text-sm" type="button">Use my current location</button>
+        </div>
+        <label class="sm:col-span-2"><span class="label">Notes (optional)</span><input class="input" name="notes" maxlength="300" placeholder="Where exactly, who helped, how you will look after them" /></label>
+        <button class="btn-primary sm:col-span-2 sm:w-56" type="submit">Register trees</button>
+      </form>
+    </section>
+
+    <section data-panel="mine" class="hidden space-y-3">
+      <div id="mine-login" class="empty hidden"></div>
+      <div id="mine-summary" class="card hidden"></div>
+      <div id="mine-list" class="grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <section data-panel="gallery" class="hidden space-y-4">
+      <div id="gallery-login" class="empty hidden"></div>
+      <form id="gallery-filters" class="card hidden grid gap-3 sm:grid-cols-4">
+        <select class="input" name="campaign_id" aria-label="Campaign"></select>
+        <select class="input" name="status" aria-label="Status"></select>
+        <input class="input" name="species" type="search" placeholder="Species" aria-label="Species" />
+        <button class="btn-primary" type="submit">Show</button>
+      </form>
+      <div id="gallery-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <button id="more" class="btn-outline hidden" type="button">Show more</button>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/trees/common.js"></script>
+  <script src="/features/trees/trees.js"></script>
+</body>
+</html>
