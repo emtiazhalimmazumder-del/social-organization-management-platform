@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Awareness - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage awareness content</h1>
+      <a class="btn-outline" href="/features/awareness/">Back to Awareness</a>
+    </div>
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="resources" role="tab">Support directory</button>
+      <button class="tab" data-tab="articles" role="tab">Articles</button>
+    </div>
+
+    <section data-panel="resources" class="space-y-4">
+      <p class="rounded-lg bg-amber-50 p-3 text-sm">Phone numbers shown to the public must be correct. Call or check each one yourself, then press <b>Mark as checked</b>. Changing a name, phone number, website, area or hours removes the "checked" mark until you confirm again.</p>
+      <form id="resource-form" class="card grid gap-4 sm:grid-cols-2">
+        <h2 id="resource-title" class="section-title sm:col-span-2">Add a support service</h2>
+        <label><span class="label">Name</span><input class="input" name="name" required minlength="3" maxlength="120" /></label>
+        <label><span class="label">Type</span><select class="input" name="kind" required></select></label>
+        <label class="sm:col-span-2"><span class="label">What they do</span><textarea class="input" name="description" rows="2" required minlength="10" maxlength="400"></textarea></label>
+        <label><span class="label">Phone</span><input class="input" name="phone" maxlength="30" /></label>
+        <label><span class="label">Website (https://...)</span><input class="input" name="website" type="url" maxlength="200" /></label>
+        <label><span class="label">Area</span><input class="input" name="area" maxlength="100" value="Whole of Bangladesh" /></label>
+        <label><span class="label">Hours</span><input class="input" name="hours" maxlength="60" placeholder="24 hours" /></label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" checked /> Shown to the public</label>
+        <div class="flex gap-2"><button class="btn-primary" type="submit">Save</button><button id="resource-clear" class="btn-outline" type="button">Clear form</button></div>
+      </form>
+      <div id="resource-list" class="grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <section data-panel="articles" class="hidden space-y-4">
+      <form id="article-form" class="card grid gap-4 sm:grid-cols-2">
+        <h2 id="article-title" class="section-title sm:col-span-2">Write an article</h2>
+        <label class="sm:col-span-2"><span class="label">Title</span><input class="input" name="title" required minlength="5" maxlength="150" /></label>
+        <label><span class="label">Topic</span><select class="input" name="category" required></select></label>
+        <label><span class="label">Written for (all, or a comma separated list)</span><input class="input" name="audience" value="all" maxlength="100" /></label>
+        <label class="sm:col-span-2"><span class="label">Summary (shown in lists)</span><input class="input" name="summary" required minlength="10" maxlength="300" /></label>
+        <label class="sm:col-span-2"><span class="label">Text. Use **bold** and lines starting with "- " for lists.</span><textarea class="input" name="body" rows="10" required minlength="30" maxlength="8000"></textarea></label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published" checked /> Published</label>
+        <div class="flex gap-2"><button class="btn-primary" type="submit">Save</button><button id="article-clear" class="btn-outline" type="button">Clear form</button></div>
+        <p class="muted sm:col-span-2">Audience words: young_woman, young_man, parent, teacher_or_leader, friend, other. Please have a knowledgeable person review every article before publishing it.</p>
+      </form>
+      <div id="article-list" class="grid gap-4 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/awareness/common.js"></script>
+  <script src="/features/awareness/manage.js"></script>
+</body>
+</html>

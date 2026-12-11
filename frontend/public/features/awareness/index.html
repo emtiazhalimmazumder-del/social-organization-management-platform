@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Early Marriage Awareness - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Early Marriage Awareness</h1>
+        <p class="muted mt-1">Learn what early marriage can mean for health, education and safety, and find where to get help.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/awareness/manage.html">Manage</a>
+    </div>
+    <p class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="note">
+      <b>In danger right now?</b> Call the national emergency number <a class="font-bold underline" href="tel:999">999</a>. Please check that every number on this site is correct before you rely on it.
+    </p>
+
+    <div id="reader" class="hidden space-y-4"></div>
+
+    <div id="main-view" class="space-y-4">
+      <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+        <button class="tab" data-tab="learn" role="tab">Learn</button>
+        <button class="tab" data-tab="foryou" role="tab">Suggestions for me</button>
+        <button class="tab" data-tab="help" role="tab">Find help</button>
+        <button class="tab" data-tab="directory" role="tab">Support directory</button>
+      </div>
+
+      <section data-panel="learn" class="space-y-4">
+        <form id="article-filters" class="card grid gap-3 sm:grid-cols-4">
+          <input class="input sm:col-span-2" name="search" type="search" placeholder="Search articles" aria-label="Search" />
+          <select class="input" name="category" aria-label="Topic"></select>
+          <button class="btn-primary" type="submit">Search</button>
+        </form>
+        <div id="article-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <section data-panel="foryou" class="hidden space-y-4">
+        <form id="personalize-form" class="card space-y-3">
+          <h2 class="section-title">Which articles are right for you?</h2>
+          <label><span class="label">I am...</span><select class="input" name="audience" required></select></label>
+          <label><span class="label">Anything you want to know? (optional)</span><textarea class="input" name="question" rows="2" maxlength="500" placeholder="For example: what are the health risks, or how can I help my friend?"></textarea></label>
+          <button class="btn-primary" type="submit">Show me articles</button>
+          <p class="muted">Your answers are sent to the Groq AI service to choose articles, and are not saved by us. Please do not write your name, phone number, address or other private details. This is general information, not legal or medical advice.</p>
+        </form>
+        <div id="personalize-result" class="space-y-3"></div>
+      </section>
+
+      <section data-panel="help" class="hidden space-y-4">
+        <form id="help-form" class="card space-y-3">
+          <h2 class="section-title">Find support</h2>
+          <label><span class="label">What is happening, or what do you need?</span><textarea class="input" name="need" rows="3" required minlength="5" maxlength="500" placeholder="For example: my parents want me to marry next month and I want to finish school"></textarea></label>
+          <label><span class="label">District (optional)</span><input class="input" name="district" maxlength="50" /></label>
+          <button class="btn-primary" type="submit">Find support</button>
+          <p class="muted">What you type is sent to the Groq AI service to choose the right support, and is not saved by us. We remove phone numbers and e-mail addresses first, but please do not write names, addresses or other private details. The page may be seen by others using this device, so you can close it when you are done.</p>
+        </form>
+        <div id="help-result" class="space-y-3"></div>
+      </section>
+
+      <section data-panel="directory" class="hidden space-y-4">
+        <form id="resource-filters" class="card grid gap-3 sm:grid-cols-3">
+          <select class="input" name="kind" aria-label="Type"></select>
+          <button class="btn-primary" type="submit">Show</button>
+        </form>
+        <div id="resource-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/awareness/common.js"></script>
+  <script src="/features/awareness/awareness.js"></script>
+</body>
+</html>
