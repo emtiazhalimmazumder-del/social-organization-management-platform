@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning Hub - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Learning Hub</h1>
+        <p class="muted mt-1">Free study materials, seminars and competitions, and quizzes that show you what to practise next.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/learning/manage.html">Manage</a>
+    </div>
+
+    <div id="quiz-view" class="hidden space-y-4"></div>
+
+    <div id="main-view" class="space-y-4">
+      <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+        <button class="tab" data-tab="materials" role="tab">Materials</button>
+        <button class="tab" data-tab="events" role="tab">Seminars and competitions</button>
+        <button class="tab" data-tab="quizzes" role="tab">Quizzes</button>
+        <button class="tab" data-tab="progress" role="tab">My progress</button>
+      </div>
+
+      <section data-panel="materials" class="space-y-4">
+        <form id="material-filters" class="card grid gap-3 sm:grid-cols-5">
+          <input class="input sm:col-span-2" name="search" type="search" placeholder="Search materials" aria-label="Search" />
+          <select class="input" name="subject" aria-label="Subject"></select>
+          <select class="input" name="kind" aria-label="Type"></select>
+          <button class="btn-primary" type="submit">Search</button>
+        </form>
+        <div id="material-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="my-requests" class="space-y-2"></div>
+      </section>
+
+      <section data-panel="events" class="hidden space-y-4">
+        <form id="event-filters" class="card grid gap-3 sm:grid-cols-3">
+          <select class="input" name="when" aria-label="When"></select>
+          <select class="input" name="kind" aria-label="Type"></select>
+          <button class="btn-primary" type="submit">Show</button>
+        </form>
+        <div id="event-list" class="grid gap-4 md:grid-cols-2"></div>
+      </section>
+
+      <section data-panel="quizzes" class="hidden space-y-4">
+        <div id="quiz-login" class="empty hidden"></div>
+        <form id="generate-form" class="card hidden grid gap-3 sm:grid-cols-4">
+          <h2 class="section-title sm:col-span-4">Make a quiz with AI</h2>
+          <label><span class="label">Subject</span><select class="input" name="subject" required></select></label>
+          <label class="sm:col-span-2"><span class="label">Topic</span><input class="input" name="topic" required minlength="2" maxlength="100" placeholder="For example: Fractions" /></label>
+          <label><span class="label">Level</span><select class="input" name="level"></select></label>
+          <label><span class="label">Questions</span><input class="input" name="count" type="number" min="3" max="10" value="5" /></label>
+          <button class="btn-primary sm:col-span-3 sm:self-end" type="submit">Create quiz</button>
+          <p class="muted sm:col-span-4">The subject and topic are sent to Google Gemini, which writes the questions. Do not type personal information. AI can make mistakes, so check anything that surprises you.</p>
+        </form>
+        <div id="quiz-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <section data-panel="progress" class="hidden space-y-4">
+        <div id="progress-login" class="empty hidden"></div>
+        <div id="progress-body" class="hidden space-y-4">
+          <div id="progress-summary" class="grid gap-3 sm:grid-cols-3"></div>
+          <div class="card">
+            <h2 class="section-title">Topics, weakest first</h2>
+            <div id="topic-list" class="mt-2 space-y-2"></div>
+          </div>
+          <div class="card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="section-title">What to study next</h2>
+              <button id="recommend" class="btn-primary btn-sm" type="button">Get recommendations</button>
+            </div>
+            <p class="muted">Materials for the topics where you scored lowest, plus short tips from Google Gemini. Only the subject, topic and your score for it are sent.</p>
+            <div id="recommendation"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-title">My recent attempts</h2>
+            <div id="attempt-list" class="mt-2 space-y-2"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/learning/common.js"></script>
+  <script src="/features/learning/learning.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Volunteering - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Volunteering</h1>
+        <p class="muted mt-1">Join activities, keep track of your hours and talk with other volunteers.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/volunteering/manage.html">Manage</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="activities" role="tab">Activities</button>
+      <button class="tab" data-tab="foryou" role="tab">For you</button>
+      <button class="tab" data-tab="hours" role="tab">My hours</button>
+      <button class="tab" data-tab="chat" role="tab">Chat</button>
+      <button class="tab" data-tab="leaders" role="tab">Top volunteers</button>
+    </div>
+
+    <section data-panel="activities" class="space-y-4">
+      <form id="activity-filters" class="card grid gap-3 sm:grid-cols-3">
+        <select class="input" name="when" aria-label="When"></select>
+        <select class="input" name="category" aria-label="Category"></select>
+        <button class="btn-primary" type="submit">Show</button>
+      </form>
+      <div id="activity-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section data-panel="foryou" class="hidden space-y-4">
+      <div id="foryou-login" class="empty hidden"></div>
+      <div id="foryou-body" class="hidden grid gap-4 lg:grid-cols-3">
+        <form id="profile-form" class="card space-y-3">
+          <h2 class="section-title">About you</h2>
+          <label><span class="label">Interests</span><input class="input" name="interests" maxlength="300" placeholder="teaching, environment, health" /></label>
+          <label><span class="label">Skills</span><input class="input" name="skills" maxlength="300" placeholder="english, first aid, driving" /></label>
+          <label><span class="label">When are you free?</span><input class="input" name="availability" maxlength="100" placeholder="Weekends" /></label>
+          <button class="btn-primary w-full" type="submit">Save</button>
+          <p class="muted">Do not write your name, phone number or address here.</p>
+        </form>
+        <div class="card space-y-3 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="section-title">Activities that suit you</h2>
+            <button id="suggest" class="btn-primary btn-sm" type="button">Suggest activities</button>
+          </div>
+          <p class="muted">Your interests, skills and free time, and the list of open activities, are sent to the Groq AI service, which picks the best matches. Your name and contact details are never sent.</p>
+          <div id="suggestions" class="grid gap-3 sm:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="hours" class="hidden space-y-4">
+      <div id="hours-login" class="empty hidden"></div>
+      <div id="hours-body" class="hidden space-y-4">
+        <div id="hour-summary" class="grid gap-3 sm:grid-cols-4"></div>
+        <form id="hour-form" class="card grid gap-3 sm:grid-cols-4">
+          <h2 class="section-title sm:col-span-4">Log hours you worked on your own</h2>
+          <label><span class="label">Hours</span><input class="input" name="hours" type="number" min="0.25" max="24" step="0.25" required /></label>
+          <label><span class="label">Date</span><input class="input" name="work_date" type="date" required /></label>
+          <label class="sm:col-span-2"><span class="label">What did you do?</span><input class="input" name="description" required minlength="3" maxlength="300" /></label>
+          <button class="btn-primary sm:col-span-4 sm:w-48" type="submit">Submit for approval</button>
+          <p class="muted sm:col-span-4">An admin checks each entry. Hours from activities are added automatically when a volunteer marks you present.</p>
+        </form>
+        <div id="hour-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section data-panel="chat" class="hidden">
+      <div id="chat-login" class="empty hidden"></div>
+      <div id="chat-body" class="hidden grid gap-4 md:grid-cols-3">
+        <div class="card space-y-2">
+          <h2 class="section-title">Rooms</h2>
+          <div id="room-list" class="space-y-2"></div>
+        </div>
+        <div class="card flex flex-col md:col-span-2" style="min-height: 26rem">
+          <div class="flex items-start justify-between gap-2 border-b border-gray-200 pb-2">
+            <div><h2 id="room-title" class="section-title">Choose a room</h2><p id="room-desc" class="muted"></p></div>
+            <button id="room-action" class="btn-outline btn-sm hidden" type="button"></button>
+          </div>
+          <div id="messages" class="my-3 flex-1 space-y-2 overflow-y-auto" style="max-height: 24rem" aria-live="polite"></div>
+          <form id="message-form" class="hidden flex gap-2">
+            <input class="input" name="body" maxlength="1000" required autocomplete="off" aria-label="Message" placeholder="Write a message" />
+            <button class="btn-primary" type="submit">Send</button>
+          </form>
+          <p id="room-hint" class="muted"></p>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="leaders" class="hidden space-y-3">
+      <div id="leaders-login" class="empty hidden"></div>
+      <div id="leader-list" class="card hidden"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/volunteering/common.js"></script>
+  <script src="/features/volunteering/volunteering.js"></script>
+</body>
+</html>

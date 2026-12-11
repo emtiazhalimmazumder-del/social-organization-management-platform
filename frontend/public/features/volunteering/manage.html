@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Volunteering - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage volunteering</h1>
+      <a class="btn-outline" href="/features/volunteering/">Back to Volunteering</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="activities" role="tab">Activities and attendance</button>
+      <button class="tab admin-only hidden" data-tab="hours" role="tab">Hours to approve</button>
+      <button class="tab admin-only hidden" data-tab="rooms" role="tab">Chat rooms</button>
+    </div>
+
+    <section data-panel="activities" class="space-y-4">
+      <form id="event-form" class="admin-only card hidden grid gap-4 sm:grid-cols-2">
+        <h2 id="event-title" class="section-title sm:col-span-2">Add an activity</h2>
+        <label class="sm:col-span-2"><span class="label">Title</span><input class="input" name="title" required minlength="3" maxlength="150" /></label>
+        <label class="sm:col-span-2"><span class="label">Description</span><textarea class="input" name="description" rows="2" maxlength="1000"></textarea></label>
+        <label><span class="label">Category</span><select class="input" name="category" required></select></label>
+        <label><span class="label">Starts at</span><input class="input" name="starts_at" type="datetime-local" required /></label>
+        <label><span class="label">Length (hours)</span><input class="input" name="duration_hours" type="number" min="0.25" max="24" step="0.25" value="2" required /></label>
+        <label><span class="label">Venue</span><input class="input" name="venue" required minlength="2" maxlength="200" /></label>
+        <label><span class="label">Volunteers needed (0 = no limit)</span><input class="input" name="capacity" type="number" min="0" max="10000" value="0" /></label>
+        <label><span class="label">Helpful skills (comma separated)</span><input class="input" name="skills_needed" maxlength="200" /></label>
+        <div class="flex gap-2"><button class="btn-primary" type="submit">Save</button><button id="event-reset" class="btn-outline" type="button">Clear form</button></div>
+      </form>
+      <div id="event-list" class="space-y-3"></div>
+    </section>
+
+    <section data-panel="hours" class="hidden space-y-3">
+      <select id="hour-status" class="input w-56" aria-label="Status"></select>
+      <div id="hour-list" class="space-y-3"></div>
+    </section>
+
+    <section data-panel="rooms" class="hidden space-y-4">
+      <form id="room-form" class="card grid gap-3 sm:grid-cols-3">
+        <h2 class="section-title sm:col-span-3">Create a chat room for everyone</h2>
+        <label><span class="label">Name</span><input class="input" name="name" required minlength="3" maxlength="80" /></label>
+        <label class="sm:col-span-2"><span class="label">Description</span><input class="input" name="description" maxlength="300" /></label>
+        <button class="btn-primary sm:w-40" type="submit">Create room</button>
+      </form>
+      <p class="muted">To remove an unsuitable message, open the room on the Volunteering page as an admin and press "delete" next to it.</p>
+      <div id="room-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/volunteering/common.js"></script>
+  <script src="/features/volunteering/manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Learning Hub - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h1 class="page-title">Manage the Learning Hub</h1>
+      <a class="btn-outline" href="/features/learning/">Back to Learning Hub</a>
+    </div>
+
+    <div class="flex overflow-x-auto border-b border-gray-200" role="tablist">
+      <button class="tab" data-tab="requests" role="tab">Copy requests</button>
+      <button class="tab" data-tab="events" role="tab">Seminars and competitions</button>
+      <button class="tab admin-only hidden" data-tab="materials" role="tab">Materials</button>
+    </div>
+
+    <section data-panel="requests" class="space-y-3">
+      <p class="muted">Members who reserved a printed copy. Hand it over when they come, then mark it.</p>
+      <div id="request-list" class="space-y-3"></div>
+    </section>
+
+    <section data-panel="events" class="hidden space-y-4">
+      <form id="event-form" class="admin-only card hidden grid gap-4 sm:grid-cols-2">
+        <h2 id="event-title" class="section-title sm:col-span-2">Add a seminar or competition</h2>
+        <label><span class="label">Type</span><select class="input" name="kind" required></select></label>
+        <label><span class="label">Title</span><input class="input" name="title" required minlength="3" maxlength="150" /></label>
+        <label class="sm:col-span-2"><span class="label">Description</span><textarea class="input" name="description" rows="2" maxlength="1000"></textarea></label>
+        <label><span class="label">Starts at</span><input class="input" name="starts_at" type="datetime-local" required /></label>
+        <label><span class="label">Venue</span><input class="input" name="venue" required minlength="2" maxlength="200" /></label>
+        <label><span class="label">Capacity (0 = no limit)</span><input class="input" name="capacity" type="number" min="0" max="10000" value="0" /></label>
+        <div class="flex items-end gap-2"><button class="btn-primary" type="submit">Save</button><button id="event-reset" class="btn-outline" type="button">Clear form</button></div>
+      </form>
+      <div id="event-list" class="space-y-3"></div>
+    </section>
+
+    <section data-panel="materials" class="hidden space-y-4">
+      <form id="material-form" class="card grid gap-4 sm:grid-cols-2">
+        <h2 id="material-title" class="section-title sm:col-span-2">Add a material</h2>
+        <label><span class="label">Title</span><input class="input" name="title" required minlength="3" maxlength="150" /></label>
+        <label><span class="label">Subject</span><select class="input" name="subject" required></select></label>
+        <label><span class="label">Level</span><select class="input" name="level" required></select></label>
+        <label><span class="label">Type</span><select class="input" name="kind" required></select></label>
+        <label class="sm:col-span-2"><span class="label">Description</span><textarea class="input" name="description" rows="2" maxlength="500"></textarea></label>
+        <label id="url-box" class="sm:col-span-2"><span class="label">Link (https://...)</span><input class="input" name="url" type="url" maxlength="500" /></label>
+        <label id="copies-box" class="hidden"><span class="label">Number of copies</span><input class="input" name="copies_total" type="number" min="0" max="10000" value="0" /></label>
+        <label class="sm:col-span-2"><span class="label">Topics (comma separated, used to match quiz results)</span><input class="input" name="topics" maxlength="200" placeholder="fractions, algebra" /></label>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" checked /> Visible to members</label>
+        <div class="flex gap-2"><button class="btn-primary" type="submit">Save</button><button id="material-reset" class="btn-outline" type="button">Clear form</button></div>
+      </form>
+      <div id="material-list" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/learning/common.js"></script>
+  <script src="/features/learning/manage.js"></script>
+</body>
+</html>
