@@ -20,12 +20,13 @@ async function api(path, { method = "GET", body, params, headers: extra } = {}) 
     if (query) url += "?" + query;
   }
   const headers = { ...extra };
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const isForm = body instanceof FormData; // a form with a photo: the browser sets its own content type
+  if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (Auth.token) headers["Authorization"] = "Bearer " + Auth.token;
 
   let response;
   try {
-    response = await fetch(url, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+    response = await fetch(url, { method, headers, body: body === undefined ? undefined : isForm ? body : JSON.stringify(body) });
   } catch {
     throw new Error("Cannot reach the server. Is it running?");
   }
@@ -55,6 +56,18 @@ function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
   );
+}
+
+/** Shows text written by an AI or a user safely: escapes it, then turns **bold**, "- " lists and line breaks into HTML. */
+function renderText(text) {
+  const safe = esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return safe.split(/\n{2,}/).map((block) => {
+    const lines = block.split("\n");
+    if (lines.every((l) => /^\s*[-*\u2022]\s+/.test(l))) {
+      return `<ul class="list-disc space-y-1 pl-5">${lines.map((l) => `<li>${l.replace(/^\s*[-*\u2022]\s+/, "")}</li>`).join("")}</ul>`;
+    }
+    return `<p>${lines.join("<br>")}</p>`;
+  }).join("");
 }
 
 function toast(message, type = "success") {
@@ -178,19 +191,26 @@ function goToLogin() {
 function renderHeader(user, meta) {
   const header = document.getElementById("header");
   if (!header) return;
-  const links = [];
-  if (user) links.push(["/dashboard.html", "Dashboard"]);
-  meta.features.forEach((f) => links.push([f.page, f.title]));
-  if (user && user.role === "admin") links.push(["/admin-users.html", "Members"]);
-  if (user) links.push(["/profile.html", "Profile"]);
-
   const path = location.pathname.replace(/index\.html$/, "");
-  const nav = links
-    .map(([href, text]) => {
-      const active = path === href ? "bg-emerald-800" : "hover:bg-emerald-600";
-      return `<a class="rounded-lg px-3 py-2 ${active}" href="${esc(href)}">${esc(text)}</a>`;
-    })
-    .join("");
+  const link = ([href, text]) => {
+    const active = path === href ? "bg-emerald-800" : "hover:bg-emerald-600";
+    return `<a class="rounded-lg px-3 py-2 ${active}" href="${esc(href)}">${esc(text)}</a>`;
+  };
+  const before = user ? [["/dashboard.html", "Dashboard"]] : [];
+  const after = [];
+  if (user && user.role === "admin") after.push(["/admin-users.html", "Members"]);
+  if (user) after.push(["/profile.html", "Profile"]);
+
+  // All services sit in one drop-down, so the menu stays short however many services there are.
+  const inServices = meta.features.some((f) => path.startsWith(f.page));
+  const services = meta.features.length ? `
+    <details id="services" class="relative">
+      <summary class="cursor-pointer list-none rounded-lg px-3 py-2 ${inServices ? "bg-emerald-800" : "hover:bg-emerald-600"}">Services &#9662;</summary>
+      <div class="mt-1 flex flex-col rounded-lg bg-white p-1 text-gray-800 shadow-lg lg:absolute lg:left-0 lg:z-50 lg:w-60">
+        ${meta.features.map((f) => `<a class="rounded-md px-3 py-2 hover:bg-emerald-50 ${path.startsWith(f.page) ? "font-semibold text-emerald-800" : ""}" href="${esc(f.page)}">${esc(f.title)}</a>`).join("")}
+      </div>
+    </details>` : "";
+  const nav = before.map(link).join("") + services + after.map(link).join("");
   const account = user
     ? `<button id="logout" class="rounded-lg border border-white/50 px-3 py-2 hover:bg-emerald-600">Log out</button>`
     : `<a class="rounded-lg px-3 py-2 hover:bg-emerald-600" href="/login.html">Log in</a>
@@ -212,6 +232,12 @@ function renderHeader(user, meta) {
     Auth.clear();
     location.href = "/";
   });
+  // The Services menu closes when you click elsewhere or press Escape.
+  const closeServices = () => document.getElementById("services")?.removeAttribute("open");
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("#services")) closeServices();
+  });
+  document.addEventListener("keydown", (event) => event.key === "Escape" && closeServices());
 }
 
 /**

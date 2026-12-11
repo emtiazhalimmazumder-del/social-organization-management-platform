@@ -33,6 +33,8 @@ def meta():
             "email": bool(settings.resend_api_key),
             "maps": bool(settings.google_maps_api_key),
             "weather": bool(settings.weather_api_key),
+            "gemini": bool(settings.gemini_api_key),
+            "groq": bool(settings.groq_api_key),
         },
     }
 

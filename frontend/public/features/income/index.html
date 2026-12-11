@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Income Projects - SOMP</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <header id="header"></header>
+  <main class="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="page-title">Income Projects</h1>
+        <p class="muted mt-1">Handicraft sales and skill programmes that raise money for our work. See what each one earns and spends.</p>
+      </div>
+      <a id="manage-link" class="btn-outline hidden" href="/features/income/manage.html">Manage</a>
+    </div>
+    <div id="login-note" class="empty hidden"></div>
+    <div id="overall" class="card hidden"></div>
+    <form id="filters" class="card hidden grid gap-3 sm:grid-cols-3">
+      <select class="input" name="kind" aria-label="Type"></select>
+      <select class="input" name="status" aria-label="Status"></select>
+      <button class="btn-primary" type="submit">Show</button>
+    </form>
+    <div id="project-list" class="grid gap-4 md:grid-cols-2"></div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/features/income/common.js"></script>
+  <script src="/features/income/income.js"></script>
+</body>
+</html>

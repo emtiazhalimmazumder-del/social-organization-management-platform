@@ -33,6 +33,16 @@ class Settings(BaseSettings):
     google_maps_map_id: str = "DEMO_MAP_ID"
     weather_api_key: str = ""
 
+    # AI services. Leave the keys empty and the AI parts simply say they are not set up.
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.8-flash"
+    gemini_api_style: str = "interactions"  # or "generatecontent" (the older style, still supported)
+    gemini_api_revision: str = "2026-05-20"
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+
     @property
     def sqlalchemy_url(self) -> str:
         if self.database_url:
